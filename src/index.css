@@ -5,17 +5,62 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
 }
-.page { max-width: 720px; margin: 0 auto; padding: 16px; }
-.page h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin: 8px 0 16px; }
-.cards { display: grid; gap: 12px; margin-top: 16px; }
-.card { margin: 0; padding: 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
-.card h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 4px; }
-.card p { margin: 2px 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0; text-transform: capitalize; }
-.legend-item { display: inline-flex; align-items: center; gap: 6px; }
-.swatch { width: 12px; height: 12px; border-radius: 3px; }
-.loss { color: #dc2626; }
-.card .warning { margin-top: 8px; font-size: 0.875rem; color: #b45309; }
+.page { 
+    max-width: 720px; 
+    margin: 0 auto; 
+    padding: 16px; 
+}
+.page h1 { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    line-height: 1.25; 
+    margin: 8px 0 16px; 
+}
+.cards { 
+    display: grid; 
+    gap: 12px;
+     margin-top: 16px; 
+}
+.card { 
+    margin: 0; 
+    padding: 16px; 
+    background: #fff; 
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; 
+}
+.card h2 { 
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    margin: 0 0 4px; 
+}
+.card p { 
+    margin: 2px 0; 
+}
+.legend { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 16px; 
+    margin: 8px 0; 
+    text-transform: capitalize; 
+}
+.legend-item { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 6px; 
+}
+.swatch { 
+    width: 12px; 
+    height: 12px; 
+    border-radius: 3px;
+}
+.loss { 
+    color: #dc2626; 
+}
+.card .warning { 
+    margin-top: 8px; 
+    font-size: 0.875rem; 
+    color: #b45309; 
+}
 
 
 .card {
@@ -82,4 +127,22 @@ body {
 
 .tooltip-title {
   font-weight: 600;
+}
+
+.story { 
+    font-size: 1.05rem; 
+    margin: 0 0 16px; 
+}
+.events { 
+    margin: 10px 0 0; 
+    padding: 8px 0 0 18px;
+    list-style: disc; 
+    border-top: 1px solid #e2e8f0; 
+}
+.events li { 
+    margin: 4px 0; 
+}
+.events small { 
+    display: block; 
+    color: #64748b; 
 }

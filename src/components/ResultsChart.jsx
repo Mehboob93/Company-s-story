@@ -48,6 +48,10 @@ export default function ResultsChart({ years }) {
     profit: toCrore(y.profit),
   }));
   const gaps = rows.filter((r) => r.rawRevenue === null && r.rawProfit === null);
+  
+  const top = Math.ceil(Math.max(...rows.map((r) => r.revenue ?? 0), 1) / 4) * 4;
+  const bottom = Math.min(-1.5, Math.floor(Math.min(...rows.map((r) => r.profit ?? 0))) - 0.5);
+  const ticks = [0, top / 4, top / 2, (top * 3) / 4, top];
 
   return (
     <figure className="card">
@@ -68,7 +72,7 @@ export default function ResultsChart({ years }) {
           <BarChart data={rows} margin={{ top: 36, right: 0, bottom: 0, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
             <XAxis dataKey="label" interval={0} tick={{ fontSize: 11 }} angle={-45} textAnchor="end" height={44} />
-            <YAxis width={32} tick={{ fontSize: 11 }} />
+            <YAxis width={32} tick={{ fontSize: 11 }} domain={[bottom, top]} ticks={ticks} />
             {gaps.map((g) => (
               <ReferenceArea
                 key={g.fy}

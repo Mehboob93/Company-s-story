@@ -4,6 +4,7 @@ import { normalise } from "./lib/normalise.js";
 
 const { company, years } = normalise(data);
 import { crore, result } from "./lib/format.js";
+import { describeEvent, filedOn, headline } from "./lib/story.js";
 
 // Starting screen to prove the wiring. Cards and chart come next.
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
         <p>No filings to show yet.</p>
       ) : (
         <>
+          <p className="story">{headline(years)}</p>
           <ResultsChart years={years} />
           <div className="cards">
             {years.map((y) => (
@@ -27,6 +29,16 @@ export default function App() {
                     {y.asFiled.profit < 0 ? "loss" : "profit"}{" "}
                     {Math.abs(y.asFiled.profit)} {y.asFiled.unit}
                   </p>
+                )}
+                {y.events.length > 0 && (
+                  <ul className="events">
+                    {y.events.map((e) => (
+                      <li key={e.id}>
+                        {describeEvent(e)}
+                        <small>Filed {filedOn(e.filed)}</small>
+                      </li>
+                    ))}
+                  </ul>
                 )}
                 {y.issues.map((i, n) => (
                   <p key={n} className="warning">{i.message}</p>
