@@ -82,18 +82,25 @@ export default function ResultsChart({ years }) {
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
               <XAxis dataKey="label" interval={0} tick={{ fontSize: 16 }} />
               <YAxis width={36} tick={{ fontSize: 16 }} domain={[bottom, top]} ticks={ticks} />
+                          <defs>
+              <pattern id="gap" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" strokeWidth="3" />
+              </pattern>
+            </defs>
               {gaps.map((g) => (
                 <ReferenceArea
                   key={g.fy}
                   x1={g.label}
                   x2={g.label}
-                  fill="#94a3b8"
-                  fillOpacity={0.2}
-                  label={{ value: "Not in file", angle: -90, fontSize: 16 }}
+                  fill="url(#gap)"
+                  fillOpacity={1}
+                  stroke="#64748b"
+                  strokeDasharray="4 4"
+                  label={{ value: "Not in file", angle: -90, fontSize: 16, fontWeight: 700, fill: "#0f172a", stroke: "#fff", strokeWidth: 4, paintOrder: "stroke" }}
                 />
               ))}
               <ReferenceLine y={0} stroke="#475569" />
-              <Tooltip content={<Details />} />
+              <Tooltip content={<Details />} cursor={{ fill: "#3b82f6", fillOpacity: 0.06 }} />
               <Bar dataKey="revenue" fill={COLOURS.revenue} isAnimationActive={false}>
                 <LabelList dataKey="revenue" content={ValueLabel} />
               </Bar>

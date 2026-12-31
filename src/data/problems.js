@@ -13,3 +13,13 @@ export const PROBLEMS = [
   ["Events have no financial year.", "Placed by filing date (April to March); the event may be earlier."],
     ["2019-20 accounts were filed in Jan 2021, later than in other years.", "Figures unchanged; noted on that year."],
 ];
+
+const pick = (...starts) => PROBLEMS.filter(([p]) => starts.some((s) => p.startsWith(s)));
+const changed = pick("2023-24", "2021-22", "Accounts use", "Accounts filing S1081");
+const gaps = pick("No accounts", "Annual returns", "No 2025-26");
+
+export const GROUPS = [
+  ["Changed the numbers", changed],
+  ["Gaps", gaps],
+  ["Notes", PROBLEMS.filter((p) => !changed.includes(p) && !gaps.includes(p))],
+];

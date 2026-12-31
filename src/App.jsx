@@ -1,5 +1,5 @@
 import raw from "./data/filings.json?raw";
-import { PROBLEMS } from "./data/problems.js";
+import { PROBLEMS, GROUPS } from "./data/problems.js";
 import ResultsChart from "./components/ResultsChart.jsx";
 import { normalise } from "./lib/normalise.js";
 
@@ -13,14 +13,38 @@ function load(text) {
 }
 
 const { company, years, error } = load(raw);
+
+const filed = years.filter((y) => y.revenue !== null);
+const first = filed[0];
+const latest = filed.at(-1);
+const SUMMARY = [
+  ["First revenue", crore(first?.revenue ?? null), first?.fy],
+  ["Latest revenue", crore(latest?.revenue ?? null), latest?.fy],
+  ["Years on file", filed.length, "with accounts"],
+  ["Data problems", PROBLEMS.length, "found"],
+];
+
 import { crore, result } from "./lib/format.js";
 import { describeEvent, filedOn, headline } from "./lib/story.js";
 
 // Starting screen to prove the wiring. Cards and chart come next.
 export default function App() {
   return (
-        <main className="page">
-      <h1>{company ?? "Company filings"}</h1>
+      <main className="page">
+            <header>
+        <h1>{company ?? "Company filings"}</h1>
+        {years.length > 0 && (
+          <dl className="summary">
+            {SUMMARY.map(([label, value, detail]) => (
+              <div key={label} className="card">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+                <small>{detail}</small>
+              </div>
+            ))}
+          </dl>
+        )}
+      </header>
       {years.length === 0 ? (
         <p className="message" role="alert">{error ?? "No filings to show yet."}</p>
       ) : (
@@ -67,13 +91,18 @@ export default function App() {
           </div>
                     <section className="card problems">
             <h2>Data problems and what we did</h2>
-            <ul>
-              {PROBLEMS.map(([problem, action]) => (
-                <li key={problem}>
-                  {problem} <strong>{action}</strong>
-                </li>
-              ))}
-            </ul>
+                        {GROUPS.map(([title, items]) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <ul>
+                  {items.map(([problem, action]) => (
+                    <li key={problem}>
+                      {problem} <strong>{action}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
         </div>
       )}
