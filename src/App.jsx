@@ -1,4 +1,5 @@
 import data from "./data/filings.json";
+import { PROBLEMS } from "./data/problems.js";
 import ResultsChart from "./components/ResultsChart.jsx";
 import { normalise } from "./lib/normalise.js";
 
@@ -30,6 +31,15 @@ export default function App() {
                     {Math.abs(y.asFiled.profit)} {y.asFiled.unit}
                   </p>
                 )}
+                                {y.previous.map((p) => (
+                  <p key={p.id} className="warning">
+                    Before revision (filed {filedOn(p.filed)}): revenue {p.revenue} {p.unit},{" "}
+                    {p.profit < 0 ? "loss" : "profit"} {Math.abs(p.profit)} {p.unit}
+                  </p>
+                ))}
+                {y.issues.map((i, n) => (
+                  <p key={n} className="warning">{i.message}</p>
+                ))}
                 {y.events.length > 0 && (
                   <ul className="events">
                     {y.events.map((e) => (
@@ -40,12 +50,20 @@ export default function App() {
                     ))}
                   </ul>
                 )}
-                {y.issues.map((i, n) => (
-                  <p key={n} className="warning">{i.message}</p>
-                ))}
+                
               </article>
             ))}
           </div>
+                    <section className="card problems">
+            <h2>Data problems and what we did</h2>
+            <ul>
+              {PROBLEMS.map(([problem, action]) => (
+                <li key={problem}>
+                  {problem} <strong>{action}</strong>
+                </li>
+              ))}
+            </ul>
+          </section>
         </>
       )}
     </main>

@@ -1,0 +1,14 @@
+// Written by hand after checking filings.json. Update if the file changes.
+export const PROBLEMS = [
+  ["Accounts filing S1081 (2018-19) is listed twice.", "Counted once."],
+  ["One S1081 entry writes its date as 29/10/2019.", "Read both date formats."],
+  ["Accounts use rupees, lakhs and crores.", "Converted all to rupees; shown in crores."],
+  ["2023-24 accounts say lakhs but look like crores.", "Treated as crores, marked as edited, filed values shown."],
+  ["2021-22 accounts were filed twice with different figures.", "Used the revised ones and showed the first ones."],
+  ["No accounts for 2020-21.", "Left a gap; nothing estimated."],
+  ["The loan is repaid (June 2019) before it is registered (January 2020).", "Shown as filed, with a warning."],
+  ["Annual returns are missing for 2018-19 to 2021-22, 2023-24 and 2024-25.", "Shareholder counts shown only where filed."],
+  ["No 2025-26 accounts in the file.", "Not added; we don't know if they were filed."],
+  ["2016-17 is a part year (set up in July 2016).", "Figures unchanged; compare its growth with care."],
+  ["Events have no financial year.", "Placed by filing date (April to March); the event may be earlier."],
+];

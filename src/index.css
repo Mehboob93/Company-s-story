@@ -146,3 +146,17 @@ body {
     display: block; 
     color: #64748b; 
 }
+.problems { 
+    margin-top: 16px; 
+}
+.problems ul { 
+    list-style: disc;
+     padding-left: 18px; 
+}
+.problems li { 
+    margin: 8px 0; 
+}
+.problems strong { 
+    display: block; 
+    font-weight: 600; 
+}

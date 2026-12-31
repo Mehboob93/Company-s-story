@@ -58,7 +58,7 @@ export function normalise(data) {
     const seen = byId.get(item.id);
     if (!seen) byId.set(item.id, filing);
     else if (fingerprint(seen) === fingerprint(filing))
-      flag(fy, item.id, "duplicate", "Listed twice; counted once.");
+     flag(fy, item.id, "duplicate", `${item.form} filing ${item.id} is listed twice; counted once.`);
     else flag(fy, item.id, "conflict", "Same ID with different content; first one kept.");
   }
 
@@ -112,6 +112,7 @@ export function normalise(data) {
         profit: null,
         sourceId: latest?.id ?? null,
         asFiled: null,
+        previous: versions.slice(0, -1),
         edited: false,
         events: events.filter((e) => e.fy === fy),
       };
