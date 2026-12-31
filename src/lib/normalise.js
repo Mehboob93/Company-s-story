@@ -1,3 +1,4 @@
+import { filedOn } from "./story.js";
 // Pure data cleaning: never mutates the raw JSON. Money comes out in rupees.
 const UNIT = { rupees: 1, lakhs: 1e5, crores: 1e7 };
 
@@ -123,7 +124,11 @@ export function normalise(data) {
         const fix = CORRECTIONS[latest.id];
         const applies = fix && latest.unit === fix.from;
         const unit = applies ? fix.to : latest.unit;
-
+        
+                const firstFiled = versions[0].filed;
+        if (firstFiled && Number(firstFiled.slice(0, 4)) > fyStart(fy) + 1)
+          flag(fy, versions[0].id, "late", `Accounts filed on ${filedOn(firstFiled)}, later than in other years.`);
+        
         row.revenue = toRupees(latest.revenue, unit);
         row.profit = toRupees(latest.profit, unit);
         row.asFiled = { revenue: latest.revenue, profit: latest.profit, unit: latest.unit };

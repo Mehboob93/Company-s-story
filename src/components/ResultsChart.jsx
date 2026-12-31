@@ -10,14 +10,21 @@ const minSize = (v) => (v === null || v === undefined ? 0 : 3);
 
 function ValueLabel({ x, y, width, height, value }) {
   if (value === null || value === undefined) return null;
-  const loss = value < 0;
   const cx = x + width / 2;
-  const edge = loss ? Math.max(y, y + height) + 4 : Math.min(y, y + height) - 4;
+  const text = Math.abs(value).toFixed(2);
+
+  if (value < 0)
+    return (
+      <text x={cx} y={Math.max(y, y + height) + 16} textAnchor="middle" fontSize={16} fill={COLOURS.loss}>
+        {text}
+      </text>
+    );
+
+  const edge = Math.min(y, y + height) - 4;
   return (
     <text x={cx} y={edge} transform={`rotate(-90 ${cx} ${edge})`}
-      textAnchor={loss ? "end" : "start"} dominantBaseline="central"
-      fontSize={10} fill={loss ? COLOURS.loss : "#334155"}>
-      {Math.abs(value).toFixed(2)}
+      dominantBaseline="central" fontSize={16} fill="#334155">
+      {text}
     </text>
   );
 }
@@ -48,7 +55,7 @@ export default function ResultsChart({ years }) {
     profit: toCrore(y.profit),
   }));
   const gaps = rows.filter((r) => r.rawRevenue === null && r.rawProfit === null);
-  
+
   const top = Math.ceil(Math.max(...rows.map((r) => r.revenue ?? 0), 1) / 4) * 4;
   const bottom = Math.min(-1.5, Math.floor(Math.min(...rows.map((r) => r.profit ?? 0))) - 0.5);
   const ticks = [0, top / 4, top / 2, (top * 3) / 4, top];
@@ -67,39 +74,42 @@ export default function ResultsChart({ years }) {
         </span>
       </figcaption>
 
-      <div className="chart-wrap">
-        <ResponsiveContainer width="100%" height={340}>
-          <BarChart data={rows} margin={{ top: 36, right: 0, bottom: 0, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey="label" interval={0} tick={{ fontSize: 11 }} angle={-45} textAnchor="end" height={44} />
-            <YAxis width={32} tick={{ fontSize: 11 }} domain={[bottom, top]} ticks={ticks} />
-            {gaps.map((g) => (
-              <ReferenceArea
-                key={g.fy}
-                x1={g.label}
-                x2={g.label}
-                fill="#94a3b8"
-                fillOpacity={0.2}
-                label={{ value: "Not in file", angle: -90, fontSize: 11 }}
-              />
-            ))}
-            <ReferenceLine y={0} stroke="#475569" />
-            <Tooltip content={<Details />} />
-            <Bar dataKey="revenue" fill={COLOURS.revenue} isAnimationActive={false}>
-              <LabelList dataKey="revenue" content={ValueLabel} />
-            </Bar>
-            <Bar
-              dataKey="profit"
-              minPointSize={minSize}
-              isAnimationActive={false}
-              shape={(p) => (
-                <Rectangle {...p} fill={p.payload.profit < 0 ? COLOURS.loss : COLOURS.profit} />
-              )}
-            >
-              <LabelList dataKey="profit" content={ValueLabel} />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+      <p className="hint">Swipe the chart sideways to see all years.</p>
+      <div className="chart-scroll">
+        <div className="chart-box">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={rows} margin={{ top: 48, right: 0, bottom: 0, left: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
+              <XAxis dataKey="label" interval={0} tick={{ fontSize: 16 }} />
+              <YAxis width={36} tick={{ fontSize: 16 }} domain={[bottom, top]} ticks={ticks} />
+              {gaps.map((g) => (
+                <ReferenceArea
+                  key={g.fy}
+                  x1={g.label}
+                  x2={g.label}
+                  fill="#94a3b8"
+                  fillOpacity={0.2}
+                  label={{ value: "Not in file", angle: -90, fontSize: 16 }}
+                />
+              ))}
+              <ReferenceLine y={0} stroke="#475569" />
+              <Tooltip content={<Details />} />
+              <Bar dataKey="revenue" fill={COLOURS.revenue} isAnimationActive={false}>
+                <LabelList dataKey="revenue" content={ValueLabel} />
+              </Bar>
+              <Bar
+                dataKey="profit"
+                minPointSize={minSize}
+                isAnimationActive={false}
+                shape={(p) => (
+                  <Rectangle {...p} fill={p.payload.profit < 0 ? COLOURS.loss : COLOURS.profit} />
+                )}
+              >
+                <LabelList dataKey="profit" content={ValueLabel} />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
       </div>
 
       {rows.some((r) => r.edited) && (

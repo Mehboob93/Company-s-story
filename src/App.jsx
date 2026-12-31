@@ -1,9 +1,18 @@
-import data from "./data/filings.json";
+import raw from "./data/filings.json?raw";
 import { PROBLEMS } from "./data/problems.js";
 import ResultsChart from "./components/ResultsChart.jsx";
 import { normalise } from "./lib/normalise.js";
 
-const { company, years } = normalise(data);
+function load(text) {
+  if (!text.trim()) return { company: null, years: [], error: "The data file is empty." };
+  try {
+    return normalise(JSON.parse(text));
+  } catch {
+    return { company: null, years: [], error: "The data file is broken and could not be read. Check that it is valid JSON." };
+  }
+}
+
+const { company, years, error } = load(raw);
 import { crore, result } from "./lib/format.js";
 import { describeEvent, filedOn, headline } from "./lib/story.js";
 
@@ -13,9 +22,9 @@ export default function App() {
         <main className="page">
       <h1>{company ?? "Company filings"}</h1>
       {years.length === 0 ? (
-        <p>No filings to show yet.</p>
+        <p className="message" role="alert">{error ?? "No filings to show yet."}</p>
       ) : (
-        <>
+        <div className="layout">
           <p className="story">{headline(years)}</p>
           <ResultsChart years={years} />
           <div className="cards">
@@ -38,7 +47,9 @@ export default function App() {
                   </p>
                 ))}
                 {y.issues.map((i, n) => (
-                  <p key={n} className="warning">{i.message}</p>
+                  <p key={n} className={["date-order", "corrected"].includes(i.type) ? "warning" : "note"}>
+                      {i.message}
+                  </p>
                 ))}
                 {y.events.length > 0 && (
                   <ul className="events">
@@ -64,7 +75,7 @@ export default function App() {
               ))}
             </ul>
           </section>
-        </>
+        </div>
       )}
     </main>
   );
