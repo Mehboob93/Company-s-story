@@ -4,7 +4,7 @@ import {
 } from "recharts";
 import { crore, result } from "../lib/format.js";
 
-const COLOURS = { revenue: "#2563eb", profit: "#15803d", loss: "#dc2626" };
+const COLOURS = { revenue: "#1e40af", profit: "#15803d", loss: "#dc2626" };
 const toCrore = (v) => (v === null ? null : v / 1e7);
 const minSize = (v) => (v === null || v === undefined ? 0 : 3);
 
