@@ -1,6 +1,8 @@
 # Company filings story
 
 One company's filings told year by year. React, Vite, Recharts, plain CSS. No backend.
+Live: https://companysstory.vercel.app/
+Code: https://github.com/Mehboob93/Company-s-story
 
 ## Run
 npm install
