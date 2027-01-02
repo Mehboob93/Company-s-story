@@ -9,6 +9,8 @@ import { crore } from "./lib/format.js";
 import { headline } from "./lib/story.js";
 import { jumpToYear } from "./lib/jump.js";
 import { PROBLEMS, GROUPS, yearOf } from "./data/problems.js";
+import StoryMode from "./components/StoryMode.jsx";
+
 
 function load(text) {
   const empty = { company: null, years: [], filings: [] };
@@ -31,7 +33,7 @@ const TILES = [
   ["Years on file", filed.length, "with accounts"],
   ["Data problems", PROBLEMS.length, "found"],
 ];
-const TABS = [["story", "Visual story"], ["raw", "Raw filings"]];
+const TABS = [["play", "3D story"], ["story", "Dashboard"], ["raw", "Raw filings"]];
 
 function Problems() {
   return (
@@ -63,7 +65,7 @@ function Problems() {
 }
 
 export default function App() {
-  const [tab, setTab] = useState("story");
+  const [tab, setTab] = useState("play");
 
   if (years.length === 0)
     return (
@@ -87,7 +89,9 @@ export default function App() {
         </div>
       </header>
 
-      {tab === "raw" ? (
+            {tab === "play" ? (
+        <StoryMode years={years} />
+      ) : tab === "raw" ? (
         <RawFilings filings={filings} />
       ) : (
         <>
