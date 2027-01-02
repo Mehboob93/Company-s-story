@@ -23,3 +23,11 @@ export const GROUPS = [
   ["Gaps", gaps],
   ["Notes", PROBLEMS.filter((p) => !changed.includes(p) && !gaps.includes(p))],
 ];
+
+// Problems about one year. Anything not listed here is not clickable.
+const YEAR_LINKS = [
+  ["2023-24", "2023-24"], ["2021-22", "2021-22"], ["Accounts filing S1081", "2018-19"],
+  ["One S1081", "2018-19"], ["No accounts", "2020-21"], ["The loan", "2019-20"],
+  ["2016-17", "2016-17"], ["2019-20", "2019-20"],
+];
+export const yearOf = (problem) => YEAR_LINKS.find(([start]) => problem.startsWith(start))?.[1];

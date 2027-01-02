@@ -41,3 +41,32 @@ export function headline(years) {
   if (gaps.length) parts.push(`The file has no revenue for ${gaps.join(" and ")}.`);
   return parts.join(" ");
 }
+
+const percent = (now, before) => (before ? Math.round(((now - before) / before) * 100) : null);
+export function growth(y, previous) {
+  if (y.revenue === null || !previous || previous.revenue === null || !previous.revenue) return null;
+  return Math.round(((y.revenue - previous.revenue) / previous.revenue) * 100);
+}
+// One plain sentence per year, built only from the figures.
+// One plain sentence per year, built only from the figures.
+export function yearLine(y, previous) {
+  if (y.revenue === null) return "No accounts for this year in the file.";
+  const change = growth(y, previous);
+
+  let revenue =
+    change === null
+      ? `Revenue was ${crore(y.revenue)}`
+      : `Revenue ${change >= 0 ? "rose" : "fell"} ${Math.abs(change)}% to ${crore(y.revenue)}`;
+
+  if (y.edited) revenue += " (assuming crores)";
+  else if (previous?.edited && change !== null)
+    revenue += ` (assuming ${previous.fy} was in crores)`;
+
+  const parts = [`${revenue}.`];
+  if (y.profit !== null)
+    parts.push(y.profit < 0 ? `The company made a loss of ${crore(Math.abs(y.profit))}.` : `Profit was ${crore(y.profit)}.`);
+  return parts.join(" ");
+}
+
+
+

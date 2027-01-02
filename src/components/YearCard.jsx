@@ -1,22 +1,20 @@
 import { crore } from "../lib/format.js";
-import { describeEvent, filedOn } from "../lib/story.js";
+import { describeEvent, filedOn, growth, yearLine } from "../lib/story.js";
 
 function Growth({ year, previous }) {
   if (year.revenue === null) return null;
-  if (!previous) return <p className="muted">First year on file, nothing to compare.</p>;
+  if (!previous) return <p className="muted growth">First year on file, nothing to compare.</p>;
   if (previous.revenue === null)
-    return <p className="muted">No {previous.fy} revenue to compare.</p>;
+    return <p className="muted growth">No {previous.fy} revenue to compare.</p>;
 
   const max = Math.max(year.revenue, previous.revenue) || 1;
-  const change = previous.revenue ? ((year.revenue - previous.revenue) / previous.revenue) * 100 : null;
   const partYear = previous.events.some((e) => e.form === "Incorporation");
 
   return (
     <div className="growth">
-      <p className="muted">
-        Revenue {change === null ? "" : `${change >= 0 ? "up" : "down"} ${Math.abs(change).toFixed(0)}% `}
-        from {previous.fy}{partYear && " (a part year)"}
-      </p>
+      {partYear && (
+        <p className="muted">{previous.fy} was a part year, so this growth looks larger than it is.</p>
+      )}
       {[previous, year].map((y) => (
         <div key={y.fy} className="growth-row">
           <span>{y.fy}</span>
@@ -30,18 +28,30 @@ function Growth({ year, previous }) {
 }
 
 export default function YearCard({ year: y, previous }) {
+  const change = growth(y, previous);
+
   return (
-    <article className="card">
+    <article id={`year-${y.fy}`} tabIndex={-1} className={y.revenue === null ? "year missing" : y.profit < 0 ? "year lossy" : y.edited ? "year edited" : "year"}>
       <h2>
         {y.fy}
         {y.profit < 0 && <span className="badge loss-badge">Loss</span>}
         {y.edited && <span className="badge edited-badge">Edited</span>}
+        {y.previous.length > 0 && <span className="badge revised-badge">Revised</span>}
       </h2>
+
+      <p className="year-line">{yearLine(y, previous)}</p>
 
       <dl className="figures">
         <div>
           <dt>Revenue</dt>
-          <dd>{crore(y.revenue)}</dd>
+          <dd>
+            {crore(y.revenue)}
+            {change !== null && (
+              <span className={change < 0 ? "delta down" : "delta"}>
+                {change < 0 ? "▼" : "▲"} {Math.abs(change)}%
+              </span>
+            )}
+          </dd>
         </div>
         <div>
           <dt>{y.profit < 0 ? "Loss" : "Profit"}</dt>
@@ -65,18 +75,19 @@ export default function YearCard({ year: y, previous }) {
           {p.profit < 0 ? "loss" : "profit"} {Math.abs(p.profit)} {p.unit}
         </p>
       ))}
-      {y.issues.map((i, n) => (
-        <p key={n} className={["date-order", "corrected"].includes(i.type) ? "warning" : "note"}>
+      {y.issues.filter((i) => !(i.type === "revised" && y.previous.length > 0)).map((i, n) => (
+        <p key={n} className={["date-order", "corrected"].includes(i.type) ? "warning alert" : "note"}>
           {i.message}
         </p>
       ))}
 
+      {y.events.length === 0 && <p className="muted no-events">No events filed in this year.</p>}
       {y.events.length > 0 && (
         <ul className="events">
           {y.events.map((e) => (
             <li key={e.id}>
-              {describeEvent(e)}
-              <small>Filed {filedOn(e.filed)}</small>
+              <time dateTime={e.filed ?? undefined}>{filedOn(e.filed)}</time>
+              <span>{describeEvent(e)}</span>
             </li>
           ))}
         </ul>
